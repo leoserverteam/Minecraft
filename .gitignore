@@ -1,0 +1,6 @@
+# IDE
+.idea/
+
+# Сгенерированные архивы клиентских модов
+minecraft-client-mods.zip
+minecraft-client-mods.zip.sha256

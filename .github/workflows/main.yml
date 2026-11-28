@@ -23,6 +23,40 @@ jobs:
       project_name: "${{ github.event.repository.name }}"
       extra_files: "minecraft-data"
 
+  build-client-mods:
+    needs: call-deploy
+    runs-on: self-hosted
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build client mods archive
+        run: bash scripts/build-client-mods.sh
+
+      - name: Publish archive for nginx
+        run: |
+          set -euo pipefail
+
+          install -d /var/www/minecraft 2>/dev/null || sudo install -d /var/www/minecraft
+
+          cp minecraft-client-mods.zip minecraft-client-mods.zip.sha256 /var/www/minecraft/ 2>/dev/null || \
+            sudo cp minecraft-client-mods.zip minecraft-client-mods.zip.sha256 /var/www/minecraft/
+
+          cp client/index.html /var/www/minecraft/index.html 2>/dev/null || \
+            sudo cp client/index.html /var/www/minecraft/index.html
+
+          chmod -R a+rX /var/www/minecraft 2>/dev/null || sudo chmod -R a+rX /var/www/minecraft
+
+      - name: Upload archive as workflow artifact
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: minecraft-client-mods
+          path: |
+            minecraft-client-mods.zip
+            minecraft-client-mods.zip.sha256
+          retention-days: 30
+
   restart-server:
     needs: call-deploy
     runs-on: self-hosted
@@ -31,4 +65,8 @@ jobs:
         run: |
           PROJECT_PATH="${{ vars.DEPLOY_PATH }}/${{ github.event.repository.name }}"
           cd "$PROJECT_PATH"
-          docker-compose restart mc 
+          docker-compose restart mc
+
+  call-nginx:
+    needs: build-client-mods
+    uses: leoserverteam/DevOpsTemplates/.github/workflows/deploynginx.yml@main
