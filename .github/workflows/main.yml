@@ -37,8 +37,9 @@ jobs:
         run: |
           set -euo pipefail
 
-          PROJECT_PATH="${{ vars.DEPLOY_PATH }}/${{ github.event.repository.name }}"
-          PUBLIC_DIR="$PROJECT_PATH/public"
+          # Кладём статику рядом с nginx-конфигами: этот путь точно совпадает
+          # с root в nginx/minecraft.conf и доступен runner'у без sudo.
+          PUBLIC_DIR="${{ vars.NGINX_PATH }}/minecraft-public"
 
           mkdir -p "$PUBLIC_DIR"
           cp minecraft-client-mods.zip minecraft-client-mods.zip.sha256 "$PUBLIC_DIR/"

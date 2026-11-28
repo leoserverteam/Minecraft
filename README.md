@@ -26,8 +26,8 @@ Fabric-сервер Minecraft 1.21.1 с модами из `minecraft-data/mods`.
 - `minecraft-client-mods.zip.sha256` — контрольная сумма.
 
 Оба файла игнорируются git: в CI архив собирается заново и публикуется в
-`$DEPLOY_PATH/Minecraft/public` (на текущем сервере —
-`/mnt/Hosting/leoserverteam/Minecraft/public`), откуда его отдаёт nginx.
+`$NGINX_PATH/minecraft-public` (на текущем сервере —
+`/mnt/Hosting/leoserverteam/nginx/minecraft-public`), откуда его отдаёт nginx.
 
 ## Nginx
 
