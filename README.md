@@ -51,24 +51,13 @@ A-запись `mine.leonet.site` уже указывает на сервер.
 
 ### Сертификат
 
-В `nginx/minecraft.conf` используется общий сертификат `leonet.site`. Чтобы
-HTTPS работал без предупреждений, добавьте `mine.leonet.site` в SAN этого
-сертификата. Например, с текущим набором доменов:
+Для `mine.leonet.site` выпущен отдельный сертификат Let's Encrypt:
 
-```bash
-sudo certbot certonly --webroot -w /var/www/html --cert-name leonet.site \
-  -d leonet.site \
-  -d beaver.leonet.site -d disk.leonet.site -d element.leonet.site \
-  -d grafana.leonet.site -d home.leonet.site -d matrix.leonet.site \
-  -d netbird.leonet.site -d obsidian.leonet.site -d qbit.leonet.site \
-  -d sonarr.leonet.site -d synadmin.leonet.site -d mine.leonet.site
+```text
+/etc/letsencrypt/live/mine.leonet.site/fullchain.pem
+/etc/letsencrypt/live/mine.leonet.site/privkey.pem
 ```
 
-Если удобнее отдельный сертификат:
-
-```bash
-sudo certbot certonly --webroot -w /var/www/html -d mine.leonet.site
-```
-
-После этого замените в `nginx/minecraft.conf` пути на
-`/etc/letsencrypt/live/mine.leonet.site/fullchain.pem` и `privkey.pem`.
+`nginx/minecraft.conf` использует именно эти пути. Продление выполняется
+стандартным `certbot renew` (systemd timer). Если сертификат выпущен под другим
+именем, поправьте пути в конфиге.
