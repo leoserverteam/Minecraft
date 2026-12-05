@@ -1,14 +1,14 @@
 Minecraft-сервер: mine.leonet.site:666
-Версия Minecraft: 1.21.1
-Fabric Loader: 0.19.2
-Java: 21
+Версия Minecraft: 26.3
+Fabric Loader: 0.20.1
+Java: 25
 
 УСТАНОВКА
-1. Установите Java 21.
-2. Установите Fabric Loader 0.19.2 для Minecraft 1.21.1.
+1. Установите Java 25.
+2. Установите Fabric Loader 0.20.1 для Minecraft 26.3.
 3. Распакуйте этот архив в папку .minecraft — в ней появится (или обновится)
    папка mods с модами сервера.
-4. Запустите профиль Fabric 1.21.1 и подключитесь к mine.leonet.site:666.
+4. Запустите профиль Fabric 26.3 и подключитесь к mine.leonet.site:666.
 
 Где находится .minecraft:
 - Windows: %APPDATA%\.minecraft

@@ -1,13 +1,13 @@
 # Minecraft-сервер
 
-Fabric-сервер Minecraft 1.21.1 с модами из `minecraft-data/mods`.
+Fabric-сервер Minecraft 26.3 с модами из `minecraft-data/mods`.
 
 ## Подключение
 
 - Адрес: `mine.leonet.site:666`
-- Minecraft: `1.21.1`
-- Fabric Loader: `0.19.2`
-- Java: `21`
+- Minecraft: `26.3`
+- Fabric Loader: `0.20.1`
+- Java: `25`
 
 Клиентам нужно установить Fabric Loader и распаковать архив модов в `.minecraft`.
 Архив и инструкция доступны на <https://mine.leonet.site>.
